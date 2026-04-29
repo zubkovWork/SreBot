@@ -1,0 +1,61 @@
+{
+  "receiver": "victoria-metrics-qa-victoria-metrics-qa-webhook",
+  "status": "firing",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertgroup": "KubestateExporter",
+        "alertname": "KubernetesContainerHighMemoryUsage",
+        "container": "ai-tutor-livekit-agent",
+        "deployment": "ai-tutor-livekit-agent-qa",
+        "eks_cluster_name": "tf-nvk-qa-common-v2",
+        "environment": "dev",
+        "managed_by": "novakid",
+        "namespace": "qa",
+        "severity": "warning",
+        "stand_slug": "qa"
+      },
+      "annotations": {
+        "description": "The memory usage of container ai-tutor-livekit-agent in deployment qa/ai-tutor-livekit-agent-qa is above 80% of its requested memory (current value: 80.56085526315789%). This indicates high memory utilization relative to the configured resource request, which may lead to OOM kills if usage continues to increase",
+        "summary": "High memory usage in deployment qa/ai-tutor-livekit-agent-qa (container: ai-tutor-livekit-agent) for 10m"
+      },
+      "startsAt": "2026-04-29T15:27:40Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://grafana.qa.dev.novakidschool.com/explore?left={\"datasource\":\"VictoriaMetrics\",\"queries\":[{\"expr\":%22max+by+%28namespace%2C+deployment%2C+container%29+%28%5Cn++container_memory_working_set_bytes%7Bcontainer%21%3D%5C%22POD%5C%22%2C+container%21%3D%5C%22%5C%22%7D%5Cn++%2A+on+%28namespace%2C+pod%29+group_left%28replicaset%29%5Cn++++label_replace%28kube_pod_owner%7Bowner_kind%3D%5C%22ReplicaSet%5C%22%7D%2C+%5C%22replicaset%5C%22%2C+%5C%22%241%5C%22%2C+%5C%22owner_name%5C%22%2C+%5C%22%28.%2A%29%5C%22%29%5Cn++%2A+on+%28namespace%2C+replicaset%29+group_left%28deployment%29%5Cn++++label_replace%28kube_replicaset_owner%7B+owner_kind%3D%5C%22Deployment%5C%22%7D%2C+%5C%22deployment%5C%22%2C+%5C%22%241%5C%22%2C+%5C%22owner_name%5C%22%2C+%5C%22%28.%2A%29%5C%22%29%5Cn%29%5Cn%2F%5Cnmax+by+%28namespace%2C+deployment%2C+container%29+%28%5Cn++kube_pod_container_resource_requests%7Bresource%3D%5C%22memory%5C%22%2C++container%21%3D%5C%22POD%5C%22%2C+container%21%3D%5C%22%5C%22%7D%5Cn++%2A+on+%28namespace%2C+pod%29+group_left%28replicaset%29%5Cn++++label_replace%28kube_pod_owner%7Bowner_kind%3D%5C%22ReplicaSet%5C%22%7D%2C+%5C%22replicaset%5C%22%2C+%5C%22%241%5C%22%2C+%5C%22owner_name%5C%22%2C+%5C%22%28.%2A%29%5C%22%29%5Cn++%2A+on+%28namespace%2C+replicaset%29+group_left%28deployment%29%5Cn++++label_replace%28kube_replicaset_owner%7Bowner_kind%3D%5C%22Deployment%5C%22%7D%2C+%5C%22deployment%5C%22%2C+%5C%22%241%5C%22%2C+%5C%22owner_name%5C%22%2C+%5C%22%28.%2A%29%5C%22%29%5Cn%29%5Cn%2A+100+%3E+80%22,\"refId\":\"A\"}],\"range\":{\"from\":\"1777475860000\",\"to\":\"now\"}}",
+      "fingerprint": "f0bc406be98b8b67"
+    }
+  ],
+  "groupLabels": {
+    "alertgroup": "KubestateExporter",
+    "alertname": "KubernetesContainerHighMemoryUsage",
+    "container": "ai-tutor-livekit-agent",
+    "deployment": "ai-tutor-livekit-agent-qa",
+    "eks_cluster_name": "tf-nvk-qa-common-v2",
+    "environment": "dev",
+    "managed_by": "novakid",
+    "namespace": "qa",
+    "severity": "warning",
+    "stand_slug": "qa"
+  },
+  "commonLabels": {
+    "alertgroup": "KubestateExporter",
+    "alertname": "KubernetesContainerHighMemoryUsage",
+    "container": "ai-tutor-livekit-agent",
+    "deployment": "ai-tutor-livekit-agent-qa",
+    "eks_cluster_name": "tf-nvk-qa-common-v2",
+    "environment": "dev",
+    "managed_by": "novakid",
+    "namespace": "qa",
+    "severity": "warning",
+    "stand_slug": "qa"
+  },
+  "commonAnnotations": {
+    "description": "The memory usage of container ai-tutor-livekit-agent in deployment qa/ai-tutor-livekit-agent-qa is above 80% of its requested memory (current value: 80.56085526315789%). This indicates high memory utilization relative to the configured resource request, which may lead to OOM kills if usage continues to increase",
+    "summary": "High memory usage in deployment qa/ai-tutor-livekit-agent-qa (container: ai-tutor-livekit-agent) for 10m"
+  },
+  "externalURL": "http://vmalertmanager-victoria-metrics-qa-vmks-0:9093",
+  "version": "4",
+  "groupKey": "{}/{severity!~\"info|none\"}:{alertgroup=\"KubestateExporter\", alertname=\"KubernetesContainerHighMemoryUsage\", container=\"ai-tutor-livekit-agent\", deployment=\"ai-tutor-livekit-agent-qa\", eks_cluster_name=\"tf-nvk-qa-common-v2\", environment=\"dev\", managed_by=\"novakid\", namespace=\"qa\", severity=\"warning\", stand_slug=\"qa\"}",
+  "truncatedAlerts": 0
+}
